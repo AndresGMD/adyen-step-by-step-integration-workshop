@@ -26,20 +26,20 @@ public class ViewController {
     }
 
     @GetMapping("/preview")
-    public String preview(@RequestParam String type, Model model) {
+    public String preview(@RequestParam("type") String type, Model model) {
         model.addAttribute("type", type);
         return "preview";
     }
 
     @GetMapping("/checkout")
-    public String checkout(@RequestParam String type, Model model) {
+    public String checkout(@RequestParam("type") String type, Model model) {
         model.addAttribute("type", type);
         model.addAttribute("clientKey", this.applicationConfiguration.getAdyenClientKey());
         return "checkout";
     }
 
     @GetMapping("/result/{type}")
-    public String result(@PathVariable String type, Model model) {
+    public String result(@PathVariable("type") String type, Model model) {
         model.addAttribute("type", type);
         return "result";
     }
