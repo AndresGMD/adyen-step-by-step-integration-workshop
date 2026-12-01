@@ -180,7 +180,7 @@ public class ApiController {
     // Tokenization - Step 3: charge the stored token. Pass the recurringDetailReference from the webhook,
     // or call it without a token to use the latest stored one.
     @RequestMapping(value = {"/makepaymentwithtoken/{token}", "/makepaymentwithtoken"}, method = {RequestMethod.GET, RequestMethod.POST})
-    public ResponseEntity<?> makePaymentWithToken(@PathVariable(required = false) String token) throws IOException, ApiException {
+    public ResponseEntity<?> makePaymentWithToken(@PathVariable(name = "token", required = false) String token) throws IOException, ApiException {
         var storedToken = token != null ? token : tokenStore.latest().orElse(null);
         if (storedToken == null) {
             return ResponseEntity.badRequest().body("No token available yet. Wait for the webhook or call /makepaymentwithtoken/{token}");
@@ -342,8 +342,8 @@ public class ApiController {
 
     // Step 14 - Handle Redirect 3DS2 during payment.
     @GetMapping("/handleShopperRedirect")
-    public RedirectView redirect(@RequestParam(required = false) String payload,
-            @RequestParam(required = false) String redirectResult) throws IOException, ApiException {
+    public RedirectView redirect(@RequestParam(name = "payload", required = false) String payload,
+            @RequestParam(name = "redirectResult", required = false) String redirectResult) throws IOException, ApiException {
         var paymentDetailsRequest = new PaymentDetailsRequest();
 
         PaymentCompletionDetails paymentCompletionDetails = new PaymentCompletionDetails();
